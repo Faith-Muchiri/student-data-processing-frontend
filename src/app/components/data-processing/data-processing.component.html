@@ -1,0 +1,76 @@
+<div class="container">
+  <div class="card">
+    <div class="card-header">
+      <h2>Data Processing</h2>
+      <p>Process Excel file and convert to CSV</p>
+    </div>
+
+    <div class="card-body">
+      <div class="upload-section">
+        <div class="file-input-wrapper">
+          <input
+            type="file"
+            id="excelFile"
+            #fileInput
+            (change)="onFileSelected($event)"
+            accept=".xlsx,.xls"
+            class="file-input"
+          />
+          <label for="excelFile" class="file-label">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="17 8 12 3 7 8"></polyline>
+              <line x1="12" y1="3" x2="12" y2="15"></line>
+            </svg>
+            <span *ngIf="!selectedFile">Choose Excel File</span>
+            <span *ngIf="selectedFile">{{ selectedFile.name }}</span>
+          </label>
+        </div>
+
+        <button
+          type="button"
+          class="btn btn-primary"
+          [disabled]="!selectedFile || loading"
+          (click)="onProcess()"
+        >
+          <span *ngIf="!loading">Process File</span>
+          <span *ngIf="loading">Processing...</span>
+        </button>
+      </div>
+
+      <div class="alert alert-success" *ngIf="successMessage">
+        <strong>Success!</strong> {{ successMessage }}
+      </div>
+
+      <div class="alert alert-error" *ngIf="errorMessage">
+        <strong>Error!</strong> {{ errorMessage }}
+      </div>
+
+      <div class="info-box" *ngIf="processingResult">
+        <h3>Processing Result</h3>
+        <div class="result-item">
+          <span class="label">CSV File Name:</span>
+          <span class="value">{{ processingResult.fileName }}</span>
+        </div>
+        <div class="result-item">
+          <span class="label">Records Processed:</span>
+          <span class="value">{{ processingResult.recordsProcessed }}</span>
+        </div>
+        <div class="result-item">
+          <span class="label">Score Update:</span>
+          <span class="value">Excel score + 10</span>
+        </div>
+      </div>
+
+      <div class="instruction-box">
+        <h4>Instructions:</h4>
+        <ul>
+          <li>Select the Excel file generated in the previous step</li>
+          <li>Click "Process File" to convert Excel to CSV</li>
+          <li>Student scores will be updated (Excel score + 10)</li>
+          <li>The CSV file will be saved in the same directory</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>

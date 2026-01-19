@@ -1,0 +1,61 @@
+<div class="container">
+  <div class="card">
+    <div class="card-header">
+      <h2>Data Generation</h2>
+      <p>Generate Excel file with student records</p>
+    </div>
+
+    <div class="card-body">
+      <form [formGroup]="generationForm" (ngSubmit)="onGenerate()">
+        <div class="form-group">
+          <label for="numberOfRecords">Number of Records</label>
+          <input
+            type="number"
+            id="numberOfRecords"
+            class="form-control"
+            formControlName="numberOfRecords"
+            placeholder="Enter number of records (e.g., 1000000)"
+            min="1"
+          />
+          <div class="error-message" *ngIf="numberOfRecords?.invalid && numberOfRecords?.touched">
+            <span *ngIf="numberOfRecords?.errors?.['required']">Number of records is required</span>
+            <span *ngIf="numberOfRecords?.errors?.['min']">Number must be at least 1</span>
+          </div>
+        </div>
+
+        <button
+          type="submit"
+          class="btn btn-primary"
+          [disabled]="generationForm.invalid || loading"
+        >
+          <span *ngIf="!loading">Generate Data</span>
+          <span *ngIf="loading">Generating...</span>
+        </button>
+      </form>
+
+      <div class="alert alert-success" *ngIf="successMessage">
+        <strong>Success!</strong> {{ successMessage }}
+      </div>
+
+      <div class="alert alert-error" *ngIf="errorMessage">
+        <strong>Error!</strong> {{ errorMessage }}
+      </div>
+
+      <div class="info-box" *ngIf="generationResult">
+        <h3>Generation Result</h3>
+        <div class="result-item">
+          <span class="label">File Name:</span>
+          <span class="value">{{ generationResult.fileName }}</span>
+        </div>
+        <div class="result-item">
+          <span class="label">Records Generated:</span>
+          <span class="value">{{ generationResult.recordsGenerated }}</span>
+        </div>
+        <div class="result-item">
+          <span class="label">Location:</span>
+          <span class="value">C:\var\log\applications\API\dataprocessing\{{ generationResult.fileName }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

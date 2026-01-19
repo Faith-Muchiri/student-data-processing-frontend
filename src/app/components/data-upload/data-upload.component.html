@@ -1,0 +1,78 @@
+<div class="container">
+  <div class="card">
+    <div class="card-header">
+      <h2>Data Upload</h2>
+      <p>Upload CSV file to database</p>
+    </div>
+
+    <div class="card-body">
+      <div class="upload-section">
+        <div class="file-input-wrapper">
+          <input
+            type="file"
+            id="csvFile"
+            #fileInput
+            (change)="onFileSelected($event)"
+            accept=".csv"
+            class="file-input"
+          />
+          <label for="csvFile" class="file-label">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="12" y1="18" x2="12" y2="12"></line>
+              <line x1="9" y1="15" x2="15" y2="15"></line>
+            </svg>
+            <span *ngIf="!selectedFile">Choose CSV File</span>
+            <span *ngIf="selectedFile">{{ selectedFile.name }}</span>
+          </label>
+        </div>
+
+        <button
+          type="button"
+          class="btn btn-primary"
+          [disabled]="!selectedFile || loading"
+          (click)="onUpload()"
+        >
+          <span *ngIf="!loading">Upload to Database</span>
+          <span *ngIf="loading">Uploading...</span>
+        </button>
+      </div>
+
+      <div class="alert alert-success" *ngIf="successMessage">
+        <strong>Success!</strong> {{ successMessage }}
+      </div>
+
+      <div class="alert alert-error" *ngIf="errorMessage">
+        <strong>Error!</strong> {{ errorMessage }}
+      </div>
+
+      <div class="info-box" *ngIf="uploadResult">
+        <h3>Upload Result</h3>
+        <div class="result-item">
+          <span class="label">Records Saved:</span>
+          <span class="value">{{ uploadResult.recordsSaved }}</span>
+        </div>
+        <div class="result-item">
+          <span class="label">Score Update:</span>
+          <span class="value">CSV score + 5</span>
+        </div>
+        <div class="result-item">
+          <span class="label">Final Score:</span>
+          <span class="value">Excel score + 10 + 5 = Excel score + 15</span>
+        </div>
+      </div>
+
+      <div class="instruction-box">
+        <h4>Instructions:</h4>
+        <ul>
+          <li>Select the CSV file generated in the processing step</li>
+          <li>Click "Upload to Database" to save records to PostgreSQL</li>
+          <li>Student scores will be updated (CSV score + 5)</li>
+          <li>Final database score = Original Excel score + 15</li>
+          <li>After upload, check the Student Report to view the data</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
